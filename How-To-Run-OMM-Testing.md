@@ -17,12 +17,13 @@ In an empty directory:
     * failure_log_file_name - the filename where failures are written, default is 'failure_log.txt'. This file is written in the log_file_directory.
     * retry_file_name - the filename where observation ids are written if there was a failure in omm_run for the entry. This file is written to the log_file_directory, if use_local_files is set to True. Otherwise, see the failure_log_file_name, which includes file names for failures.
     * stream - set it to 'raw', I think, if using the Task Type 'store'
-    * task_types - there are four possible options: 'scrape', 'store', 'ingest', 'modify'.
+    * task_types - the possible options: 'scrape', 'store', 'ingest', 'modify', 'augment'.
       * use 'scrape' by itself when you want to test CAOM model observation creation - the output will be written to the working directory
       * use 'scrape', 'modify' when you want to test preview and footprint generation locally as well
       * use 'store', 'ingest', 'modify' with use_local_files set to True, when you want to store data to CADC from the working directory, as well as create the CAOM model observations, and enhance them with previews
       * use 'ingest', 'modify' with use_local_files set to True, when the data is already at CADC, but you want to update something in the metadata for the records
       * use 'ingest', 'modify' with use_local_files set to False, when you need to update existing records at CADC
+      * use 'augment' with use_local_files set to False, when you need to update existing records at CADC. Implementation details - this is different from 'ingest' because it will not delete an existing record from the CAOM2 repository, it uses the client library implementations, as opposed to executing the caom2-repo and cadc-data command line applications, and it uses proxy certificates.
       * use 'store' to update files at CADC, without updating any of the associated metadata
 
 * In this directory, create a file name test_netrc. This is the expected .netrc file that will have the credentials required for the caom2repo and data services. These credentials allow the user to read, write, and delete CAOM2 observations using caom2repo, and read file header metadata and files from data. This file should have content that looks like the following: 
